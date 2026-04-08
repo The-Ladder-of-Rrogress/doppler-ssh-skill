@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  ssh-mcp:
+    image: ssh-mcp-server:latest
+    environment:
+      - DOPPLER_TOKEN=${DOPPLER_TOKEN}
+      - DOPPLER_PROJECT=ssh-mcp-server
+      - DOPPLER_CONFIG=prod
+      - DOPPLER_MODE=mount
+    volumes:
+      - /run/secrets:/run/secrets:ro
+    secrets:
+      - ssh_credentials
+
+secrets:
+  ssh_credentials:
+    file: ./secrets.env

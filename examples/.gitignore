@@ -1,0 +1,6 @@
+# Example secrets - do not commit actual secrets
+secrets.env.example
+*.env
+
+# Secrets file
+secrets.env

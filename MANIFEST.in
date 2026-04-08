@@ -1,0 +1,13 @@
+include README.md
+include CHANGELOG.md
+include LICENSE
+include pyproject.toml
+
+recursive-include src/doppler_ssh *.py *.yaml *.tmpl
+
+recursive-include scripts *.sh *.ps1 *.py
+
+exclude **/__pycache__/*
+exclude **/*.pyc
+exclude **/.pytest_cache/*
+exclude **/.ruff_cache/*

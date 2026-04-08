@@ -1,0 +1,35 @@
+doppler:
+  enabled: true
+  mode: mount
+  project: ssh-mcp-server
+  config: prod
+  mount_path: /run/secrets/ssh
+  mount_max_reads: 1
+  timeout: 30
+  cache_ttl: 300
+
+hosts:
+  prod:
+    host: "192.168.1.100"
+    port: 22
+    username: "root"
+    auth_source: "doppler"
+    secret_prefix: "prod"
+    auth_type: "password"
+
+  staging:
+    host: "192.168.1.101"
+    port: 22
+    username: "admin"
+    auth_source: "doppler"
+    secret_prefix: "staging"
+    auth_type: "key"
+    key_path: "~/.ssh/id_rsa"
+
+  dev:
+    host: "localhost"
+    port: 22
+    username: "developer"
+    auth_source: "doppler"
+    secret_prefix: "dev"
+    auth_type: "password"

@@ -1,0 +1,18 @@
+[Unit]
+Description=Doppler SSH MCP Server
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/ssh-mcp
+Environment="DOPPLER_TOKEN=dp.st.xxx"
+Environment="DOPPLER_PROJECT=ssh-mcp-server"
+Environment="DOPPLER_CONFIG=prod"
+Environment="DOPPLER_MODE=mount"
+ExecStart=/usr/bin/python -m doppler_ssh run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
