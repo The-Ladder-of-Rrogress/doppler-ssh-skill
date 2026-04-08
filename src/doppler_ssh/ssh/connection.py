@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import shlex
 import socket
 import threading
 from typing import Any, Dict, Optional
@@ -13,6 +14,7 @@ except ImportError:
     paramiko = None
 
 from doppler_ssh.core.security import SecurityManager
+from doppler_ssh.doppler.client import DopplerClient
 from doppler_ssh.ssh.key_manager import SSHKeyManager
 
 
@@ -37,7 +39,7 @@ class SSHConnection:
 
     def __init__(
         self,
-        doppler_skill: Optional[any] = None,
+        doppler_skill: Optional["DopplerSSHSkill"] = None,
         key_manager: Optional[SSHKeyManager] = None,
         logger: Optional[logging.Logger] = None,
         timeout: int = 30,
@@ -191,7 +193,7 @@ class SSHConnection:
             raise SSHConnectionError("Not connected")
 
         if sudo and self._sudo_password:
-            command = f"echo '{self._sudo_password}' | sudo -S {command}"
+            command = f"echo {shlex.quote(self._sudo_password)} | sudo -S {shlex.quote(command)}"
 
         timeout = timeout or self.timeout
 

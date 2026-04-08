@@ -33,7 +33,7 @@ class SSHKeyManager:
 
     def __init__(
         self,
-        doppler_skill: Optional[any] = None,
+        doppler_skill: Optional["DopplerSSHSkill"] = None,
         key_dir: Optional[str] = None,
         logger: Optional[logging.Logger] = None,
     ):
