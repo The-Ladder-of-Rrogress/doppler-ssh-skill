@@ -223,9 +223,12 @@ class DopplerMounter:
         return secrets
 
     def cleanup(self) -> None:
-        """清理挂载点."""
-        # Doppler 会自动清理 named pipe
-        # 这里可以添加额外的清理逻辑
+        """
+        Clean up the mount point.
+
+        Marks the mounter as not mounted. The underlying named pipe
+        is automatically cleaned up by Doppler when the process exits.
+        """
         self._mounted = False
 
     def __enter__(self) -> "DopplerMounter":

@@ -74,6 +74,7 @@ class TestDopplerMounter:
 
     def test_build_command_with_token(self, monkeypatch):
         """Test build_command with token sets env variable."""
+        monkeypatch.delenv("DOPPLER_TOKEN", raising=False)
         mounter = DopplerMounter()
 
         cmd = mounter.build_command(
@@ -83,7 +84,7 @@ class TestDopplerMounter:
             doppler_token="dp.st.test-token",
         )
 
-        assert "DOPPLER_TOKEN" in os.environ
+        assert os.environ.get("DOPPLER_TOKEN") == "dp.st.test-token"
 
     def test_build_command_with_template(self, tmp_path):
         """Test build_command with template path."""
