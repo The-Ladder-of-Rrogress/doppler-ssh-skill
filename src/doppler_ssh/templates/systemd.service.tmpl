@@ -1,0 +1,41 @@
+[Unit]
+Description=Doppler SSH Secret Mounter
+After=network.target
+Wants={{ .WANTS_UNITS | default "network-online.target" }}
+
+[Service]
+Type=oneshot
+User={{ .SERVICE_USER | default "root" }}
+Group={{ .SERVICE_GROUP | default "root" }}
+WorkingDirectory={{ .WORKING_DIRECTORY | default "/" }}
+ExecStart={{ .EXEC_START }}
+ExecStop={{ .EXEC_STOP }}
+ExecReload={{ .EXEC_RELOAD }}
+StandardOutput=journal
+StandardError=journal
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths={{ .MOUNT_DESTINATION }}
+ProtectKernelTuning=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=no
+RestrictRealtime=yes
+RemoveIPC=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+Environment=DOPPLER_TOKEN={{ .DOPPLER_TOKEN }}
+Environment=DOPPLER_PROJECT={{ .DOPPLER_PROJECT }}
+Environment=DOPPLER_CONFIG={{ .DOPPLER_CONFIG | default "prod" }}
+Environment=SSH_USER={{ .SSH_USER }}
+Environment=SSH_HOST={{ .SSH_HOST }}
+Environment=SSH_PORT={{ .SSH_PORT | default 22 }}
+AmbientCapabilities=
+CapabilityBoundingSet=
+
+[Install]
+WantedBy=multi-user.target

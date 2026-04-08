@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  doppler-ssh:
+    image: doppler-ssh:latest
+    container_name: doppler-ssh
+    hostname: ${HOSTNAME:-doppler-ssh}
+    restart: unless-stopped
+    environment:
+      - DOPPLER_TOKEN=${DOPPLER_TOKEN}
+      - DOPPLER_PROJECT=${DOPPLER_PROJECT}
+      - DOPPLER_CONFIG=${DOPPLER_CONFIG:-prod}
+      - SSH_USER=${SSH_USER}
+      - SSH_HOST=${SSH_HOST}
+      - SSH_PORT=${SSH_PORT:-22}
+      - MOUNT_DESTINATION=${MOUNT_DESTINATION}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - LOG_FORMAT=${LOG_FORMAT:-json}
+    volumes:
+      - ${SSH_KEY_PATH}:/ssh-keys/id_rsa:ro
+      - ${SSH_KNOWN_HOSTS}:/ssh-keys/known_hosts:ro
+      - ${MOUNT_DESTINATION}:${MOUNT_DESTINATION}
+    secrets:
+      - doppler_token
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    read_only: true
+    tmpfs:
+      - /tmp:size=10m,mode=1777
+    networks:
+      - doppler-ssh-net
+
+networks:
+  doppler-ssh-net:
+    driver: bridge
+
+secrets:
+  doppler_token:
+    file: /run/secrets/doppler_token

@@ -1,0 +1,34 @@
+version: "1.0"
+
+doppler:
+  api_url: "https://api.doppler.com"
+  token: "{{ .DOPPLER_TOKEN }}"
+  project: "{{ .DOPPLER_PROJECT }}"
+  config: "{{ .DOPPLER_CONFIG | default "prod" }}"
+
+ssh:
+  user: "{{ .SSH_USER }}"
+  host: "{{ .SSH_HOST }}"
+  port: {{ .SSH_PORT | default 22 }}
+  key_path: "{{ .SSH_KEY_PATH }}"
+  known_hosts: "{{ .SSH_KNOWN_HOSTS }}"
+
+mounts:
+  destination: "{{ .MOUNT_DESTINATION }}"
+  permissions:
+    mode: "0750"
+    uid: {{ .MOUNT_UID | default 0 }}
+    gid: {{ .MOUNT_GID | default 0 }}
+
+security:
+  cache:
+    enabled: {{ .CACHE_ENABLED | default true }}
+    ttl_seconds: {{ .CACHE_TTL | default 3600 }}
+    encrypt: {{ .CACHE_ENCRYPT | default true }}
+  permissions:
+    strict_mode: {{ .STRICT_MODE | default true }}
+    require_known_hosts: {{ .REQUIRE_KNOWN_HOSTS | default true }}
+
+logging:
+  level: "{{ .LOG_LEVEL | default "info" }}"
+  format: "{{ .LOG_FORMAT | default "json" }}"
