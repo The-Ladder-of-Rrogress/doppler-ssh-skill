@@ -1,6 +1,9 @@
 # Doppler SSH Skill
 
-企业级 SSH 密钥管理方案，为 SSH MCP Server 提供安全的密钥管理。
+企业级 SSH 密钥管理方案，为 [SSH MCP Server](https://github.com/Cigarliu/ssh-mcp-server) 提供安全的密钥管理。
+
+> 本项目是基于 [Cigarliu/ssh-mcp-server](https://github.com/Cigarliu/ssh-mcp-server) 的企业级密钥管理增强方案。
+> 原项目提供了强大的 SSH/SFTP MCP 服务器功能，本项目专注于为其提供安全的密钥管理集成。
 
 [![Python](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
@@ -230,6 +233,11 @@ skill.clear_all()
 - `LD_PRELOAD`, `LD_LIBRARY_PATH` - Linux RCE
 - `DYLD_INSERT_LIBRARIES` - macOS RCE
 - `PYTHONWARNINGS`, `NODE_OPTIONS` - 语言级 RCE
+
+## 致谢
+
+- [Cigarliu/ssh-mcp-server](https://github.com/Cigarliu/ssh-mcp-server) - 原项目，提供强大的 SSH/SFTP MCP 服务器功能
+- [Doppler](https://www.doppler.com/) - 密钥管理服务
 
 ## 故障排查
 

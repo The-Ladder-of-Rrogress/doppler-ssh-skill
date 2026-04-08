@@ -1,0 +1,18 @@
+Doppler SSH Skill
+Copyright (c) 2026 Doppler SSH Skill Contributors
+
+This project is based on ssh-mcp-server by Cigarliu.
+https://github.com/Cigarliu/ssh-mcp-server
+
+The original ssh-mcp-server project is licensed under the MIT License.
+Copyright (c) 2026 Cigarliu
+
+This project adds the following enhancements:
+- Enterprise-grade secret management via Doppler
+- Service Token authentication
+- File mount mode for enhanced security
+- Memory-safe secret clearing
+- Audit logging
+- Dangerous variable detection
+
+For the full license text, see the LICENSE file.
